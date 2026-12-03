@@ -32,6 +32,9 @@ const MIME: Record<string, string> = {
   ".pdf": "application/pdf",
 };
 
+const konumosFiles = new Set(["/ASSETS.md", "/index.html", "/konumos-navy.svg", "/konumos-white.png", "/privacy.html", "/robots.txt", "/sample.html", "/share.png", "/site.css", "/sitemap.xml", "/sources.html", "/type.css", "/workspace.html", "/workspace.js"]);
+const konumosAliases = new Map([["/", "/index.html"], ["/about.html", "/sample.html"], ["/privacy", "/privacy.html"]]);
+
 const app = createServerApp();
 
 async function govdeOku(req: IncomingMessage): Promise<Buffer> {
@@ -80,6 +83,15 @@ async function statikServis(req: IncomingMessage, res: ServerResponse) {
     return res.end("Bad Request");
   }
   // dizin dışına çıkışı engelle
+
+  // Other domains on this service continue to use their existing application.
+  const hostname = (req.headers.host || "").split(":")[0].toLowerCase();
+  if (hostname === "konumos.com" || hostname === "www.konumos.com") {
+    const publicPage = konumosAliases.get(yol) ?? yol;
+    if (konumosFiles.has(publicPage) || /^\/fonts\/[A-Za-z0-9._-]+$/.test(publicPage)) {
+      yol = "/benchmark" + publicPage;
+    }
+  }
   const guvenli = path.normalize(yol).replace(/^(\.\.[/\\])+/, "");
   let dosya = path.join(DIST, guvenli);
   if (!dosya.startsWith(DIST)) {
