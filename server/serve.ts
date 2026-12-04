@@ -32,7 +32,7 @@ const MIME: Record<string, string> = {
   ".pdf": "application/pdf",
 };
 
-const konumosFiles = new Set(["/ASSETS.md", "/index.html", "/konumos-navy.svg", "/konumos-white.png", "/privacy.html", "/robots.txt", "/sample.html", "/share.png", "/site.css", "/sitemap.xml", "/sources.html", "/type.css", "/workspace.html", "/workspace.js"]);
+const konumosFiles = new Set(["/ASSETS.md", "/index.html", "/konumos-navy.svg", "/konumos-white.png", "/privacy.html", "/robots.txt", "/sample.html", "/share.png", "/field-note-square.png", "/site.css", "/sitemap.xml", "/sources.html", "/type.css", "/workspace.html", "/workspace.js"]);
 const konumosAliases = new Map([["/", "/index.html"], ["/about.html", "/sample.html"], ["/privacy", "/privacy.html"]]);
 
 const app = createServerApp();

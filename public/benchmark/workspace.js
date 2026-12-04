@@ -1,5 +1,6 @@
 'use strict';
 const services = {
+  Perplexity: ['https://www.perplexity.ai/', 'Open a new Incognito session. Before you send, verify the “You’re incognito” indicator in Perplexity.'],
   Kimi: ['https://www.kimi.com/', 'Konumos has not verified a history-free mode for Kimi. Your conversation may stay in normal account history.'],
   Gemini: ['https://gemini.google.com/app', 'If your account offers Temporary Chat, open it and verify its indicator before sending.'],
   Grok: ['https://grok.com/', 'If available, start a Private Chat and verify its indicator before sending.'],
