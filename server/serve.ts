@@ -9,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServerApp } from "./app";
 import { isPrivatePage, pageSeo } from "./seo";
+import { servePdfTrialAction } from "./pdfTrial";
 
 const KOK = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DIST = path.join(KOK, "dist");
@@ -32,8 +33,8 @@ const MIME: Record<string, string> = {
   ".pdf": "application/pdf",
 };
 
-const konumosFiles = new Set(["/ASSETS.md", "/index.html", "/konumos-navy.svg", "/konumos-white.png", "/privacy.html", "/robots.txt", "/sample.html", "/share.png", "/field-note-square.png", "/site.css", "/sitemap.xml", "/sources.html", "/type.css", "/workspace.html", "/workspace.js"]);
-const konumosAliases = new Map([["/", "/index.html"], ["/about.html", "/sample.html"], ["/privacy", "/privacy.html"]]);
+const konumosFiles = new Set(["/pdf-trial.html", "/report-k.pdf", "/report-m.pdf", "/ASSETS.md", "/index.html", "/konumos-navy.svg", "/konumos-white.png", "/privacy.html", "/robots.txt", "/sample.html", "/share.png", "/field-note-square.png", "/site.css", "/sitemap.xml", "/sources.html", "/type.css", "/workspace.html", "/workspace.js"]);
+const konumosAliases = new Map([["/try", "/pdf-trial.html"], ["/try/", "/pdf-trial.html"], ["/try/report-k.pdf", "/report-k.pdf"], ["/try/report-m.pdf", "/report-m.pdf"], ["/", "/index.html"], ["/about.html", "/sample.html"], ["/privacy", "/privacy.html"]]);
 
 const app = createServerApp();
 
@@ -87,6 +88,7 @@ async function statikServis(req: IncomingMessage, res: ServerResponse) {
   // Other domains on this service continue to use their existing application.
   const hostname = (req.headers.host || "").split(":")[0].toLowerCase();
   if (hostname === "konumos.com" || hostname === "www.konumos.com") {
+    if (await servePdfTrialAction(req, res, yol, DIST)) return;
     const publicPage = konumosAliases.get(yol) ?? yol;
     if (konumosFiles.has(publicPage) || /^\/fonts\/[A-Za-z0-9._-]+$/.test(publicPage)) {
       yol = "/benchmark" + publicPage;
