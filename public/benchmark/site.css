@@ -2,3 +2,5 @@
 .brand,.footbrand{display:inline-flex;align-items:center}.brand img{display:block;width:106px;height:auto}.footbrand img{width:83px;height:auto}footer .wrap{align-items:center;min-height:48px}@media(max-width:560px){.brand img{width:84px}}
 
 caption{text-align:left;font-weight:600;padding:10px 0}tbody th{text-transform:none;letter-spacing:0;font-family:var(--display);font-size:1rem;color:var(--ink)}details{padding:14px 0}summary{cursor:pointer;font-weight:600}.report .rule{padding:7px 0}
+
+.report:has(.scorecard-link){position:relative}.scorecard-link::after{content:"";position:absolute;inset:0}.report:has(.scorecard-link:focus-visible){outline:3px solid currentColor;outline-offset:3px}
