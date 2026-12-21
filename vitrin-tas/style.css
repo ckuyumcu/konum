@@ -1,0 +1,293 @@
+/* KONUMOS · Natursteinkollektion Dağyaka — lokale, netzwerkfreie Styles */
+:root{
+  --bone:#f4f1ea;
+  --bone-2:#ece7dc;
+  --stone:#d9d3c6;
+  --ink:#2a2620;
+  --ink-soft:#5a544a;
+  --navy:#152347;
+  --line:#c9c2b4;
+  --max:1180px;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bone);color:var(--ink);
+  font-family:var(--font);font-size:17px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy)}
+.is-hidden{display:none!important}
+
+.skip-link{
+  position:absolute;left:1rem;top:-4rem;z-index:200;background:var(--navy);color:#fff;
+  padding:.6rem 1rem;border-radius:2px;transition:top .2s;
+}
+.skip-link:focus{top:.5rem}
+
+/* ---------- Header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:1.25rem;
+  padding:.7rem clamp(1rem,4vw,2.5rem);
+  background:rgba(244,241,234,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand-logo{height:44px;width:auto}
+.brand-fallback{
+  font-weight:700;letter-spacing:.32em;color:var(--navy);font-size:1.15rem;
+}
+.site-nav{display:flex;gap:1.1rem;margin-left:auto;align-items:center;flex-wrap:wrap}
+.site-nav a{
+  text-decoration:none;color:var(--ink);font-size:.92rem;letter-spacing:.02em;
+  padding:.3rem 0;border-bottom:2px solid transparent;
+}
+.site-nav a:hover,.site-nav a:focus-visible{border-bottom-color:var(--navy)}
+.site-nav .nav-cta{
+  border:1px solid var(--navy);padding:.35rem .8rem;border-radius:2px;color:var(--navy);
+}
+.site-nav .nav-cta:hover{background:var(--navy);color:#fff}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.lang-switch button{
+  border:0;background:transparent;padding:.4rem .65rem;font:inherit;font-size:.85rem;
+  cursor:pointer;color:var(--ink-soft);
+}
+.lang-switch button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.lang-switch button:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+.nav-toggle{
+  display:none;margin-left:auto;background:none;border:1px solid var(--line);
+  border-radius:2px;padding:.5rem .55rem;cursor:pointer;flex-direction:column;gap:4px;
+}
+.nav-toggle-bar{display:block;width:20px;height:2px;background:var(--ink)}
+
+/* ---------- Hero ---------- */
+.hero{
+  display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);
+  align-items:center;max-width:var(--max);margin:0 auto;
+  padding:clamp(2rem,6vw,4.5rem) clamp(1rem,4vw,2.5rem);
+}
+.hero-media{margin:0}
+.hero-media img{width:100%;border-radius:3px}
+.hero-caption{
+  display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem;
+  font-size:.82rem;color:var(--ink-soft);
+}
+.eyebrow{
+  text-transform:uppercase;letter-spacing:.22em;font-size:.76rem;
+  color:var(--ink-soft);margin:0 0 .9rem;
+}
+h1{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;margin:0 0 1.1rem;font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.2;margin:0 0 .9rem;font-weight:600}
+h3{font-size:1.08rem;margin:0 0 .5rem;font-weight:600}
+.hero-lede{font-size:1.08rem;color:var(--ink-soft);max-width:34em;margin:0 0 1.4rem}
+.status-row{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;margin:0 0 1.6rem}
+.chip{
+  display:inline-block;font-size:.76rem;letter-spacing:.05em;padding:.28rem .7rem;
+  border-radius:999px;border:1px solid var(--line);
+}
+.chip-status{background:#efe6d2;border-color:#d8c9a3;color:#6d5a1f}
+.chip-neutral{background:var(--bone-2);color:var(--ink-soft)}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:0}
+.hero-explore{margin-top:1.9rem}
+.hero-facts{
+  font-size:.9rem;color:var(--ink-soft);margin:0 0 .9rem;
+}
+.hero-facts a{color:var(--navy)}
+.hero-explore-label{
+  font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--ink-soft);margin:0 0 .7rem;
+}
+.hero-designs{list-style:none;display:flex;gap:.9rem;flex-wrap:wrap;padding:0;margin:0}
+.hero-designs a{
+  display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--ink);
+  background:#fff;border:1px solid var(--line);border-radius:3px;
+  padding:.5rem 1rem .5rem .5rem;font-size:.95rem;
+}
+.hero-designs a:hover,.hero-designs a:focus-visible{border-color:var(--navy)}
+.hero-designs img{width:58px;height:58px;object-fit:cover;border-radius:2px}
+.hero-designs span{font-weight:600}
+.btn{
+  display:inline-block;background:var(--navy);color:#fff;text-decoration:none;
+  padding:.7rem 1.4rem;border-radius:2px;font-size:.95rem;border:1px solid var(--navy);
+  cursor:pointer;font-family:inherit;
+}
+.btn:hover{background:#0e1830}
+.btn-ghost{background:transparent;color:var(--navy)}
+.btn-ghost:hover{background:var(--navy);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,
+select:focus-visible,textarea:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+/* ---------- Sections ---------- */
+.section{max-width:var(--max);margin:0 auto;padding:clamp(3rem,7vw,5.5rem) clamp(1rem,4vw,2.5rem)}
+.section-alt{
+  max-width:none;background:var(--bone-2);
+}
+.section-alt > *{max-width:var(--max);margin-left:auto;margin-right:auto}
+.section-head{max-width:44em;margin-bottom:2.5rem}
+.section-lede{color:var(--ink-soft);margin:0}
+
+/* Kollektion */
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,3vw,2.2rem)}
+.card{background:#fff;border:1px solid var(--line);border-radius:3px;padding:0 0 1.3rem;overflow:hidden;display:flex;flex-direction:column}
+.card-media{position:relative;display:block;text-decoration:none}
+.card-media img{width:100%}
+.card-chip{position:absolute;left:.8rem;top:.8rem}
+.card h3,.card p,.card .card-link{margin-left:1.3rem;margin-right:1.3rem}
+.card h3{margin-top:1.1rem}
+.card p{color:var(--ink-soft);font-size:.95rem;flex:1}
+.card-link{font-size:.9rem;text-decoration:none;border-bottom:1px solid var(--navy);align-self:flex-start;margin-top:.4rem}
+.card-link:hover{color:#0e1830}
+
+/* Entwurf */
+.detail-layout{
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.2rem);
+  align-items:start;
+}
+.detail-media{margin:0}
+.detail-media img{width:100%;border:1px solid var(--line);border-radius:3px;background:#fff}
+.detail-media figcaption{font-size:.82rem;color:var(--ink-soft);margin-top:.5rem}
+.spec-list{
+  grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1px;background:var(--line);border:1px solid var(--line);margin:0;
+}
+.spec{background:#fff;padding:1rem 1.2rem}
+.spec dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:.35rem}
+.spec dd{margin:0;font-size:.98rem}
+.avlu{margin:2.5rem auto 0}
+.avlu img{width:100%;border-radius:3px;border:1px solid var(--line)}
+.avlu-caption{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.7rem;font-size:.85rem;color:var(--ink-soft)}
+
+/* Ablauf */
+.steps{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,3vw,2rem)}
+.steps li{counter-increment:step;border-top:2px solid var(--navy);padding-top:1rem;position:relative}
+.steps li::before{
+  content:"0" counter(step);display:block;font-size:.8rem;letter-spacing:.2em;
+  color:var(--ink-soft);margin-bottom:.6rem;
+}
+.steps p{color:var(--ink-soft);font-size:.95rem;margin:0}
+
+/* Edition */
+.edition-list{list-style:none;padding:0;margin:0 0 1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem 2rem}
+.edition-list li{padding-left:1.4rem;position:relative}
+.edition-list li::before{content:"";position:absolute;left:0;top:.62em;width:.55rem;height:2px;background:var(--navy)}
+.honest-note{
+  border-left:3px solid var(--navy);background:#fff;padding:1rem 1.2rem;
+  color:var(--ink-soft);font-size:.95rem;max-width:46em;margin:0;
+}
+
+/* Lieferung */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);margin-bottom:1.5rem}
+.plain-list{padding-left:1.1rem;margin:.4rem 0 0;color:var(--ink-soft)}
+.plain-list li{margin-bottom:.4rem}
+
+/* Brief */
+.brief-form{background:#fff;border:1px solid var(--line);border-radius:3px;padding:clamp(1.2rem,3vw,2rem);max-width:52em}
+.brief-form fieldset{border:0;padding:0;margin:0 0 1.6rem}
+.brief-form legend{font-weight:600;margin-bottom:.8rem}
+.check{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;padding:.45rem 0;cursor:pointer}
+.check input{width:1.1rem;height:1.1rem;accent-color:var(--navy)}
+.field{display:block;margin-bottom:1rem}
+.field > span{display:block;font-size:.88rem;color:var(--ink-soft);margin-bottom:.3rem}
+.field input,.field select,.field textarea{
+  width:100%;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);
+  border-radius:2px;background:var(--bone);color:var(--ink);
+}
+.brief-actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.brief-hint{font-size:.85rem;color:var(--ink-soft);margin:1rem 0 0}
+.brief-summary{
+  max-width:52em;margin-top:1.5rem;background:#fff;border:1px solid var(--navy);
+  border-radius:3px;padding:clamp(1.2rem,3vw,2rem);
+}
+.brief-summary h3{margin-bottom:1rem}
+.brief-summary dl{margin:0}
+.brief-summary dt{font-size:.76rem;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-soft);margin-top:.9rem}
+.brief-summary dd{margin:.2rem 0 0}
+
+/* Overlay / Detail-Route */
+.overlay{
+  position:fixed;inset:0;z-index:150;background:rgba(21,35,71,.5);
+  display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;
+  padding:clamp(1rem,4vh,3rem) 1rem;
+}
+.overlay-inner{
+  background:var(--bone);max-width:860px;width:100%;border-radius:4px;position:relative;
+  padding:clamp(1.5rem,4vw,3rem);
+}
+.overlay-close{
+  position:absolute;top:.8rem;right:.9rem;font-size:1.6rem;line-height:1;
+  background:none;border:0;cursor:pointer;color:var(--ink-soft);padding:.3rem .5rem;
+}
+.overlay-close:hover{color:var(--ink)}
+.overlay-status{margin:.4rem 0 1.2rem}
+.overlay-media{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.2rem}
+.overlay-media figure{margin:0}
+.overlay-media img{border:1px solid var(--line);border-radius:3px;background:#fff}
+.overlay-media figcaption{font-size:.8rem;color:var(--ink-soft);margin-top:.4rem}
+.overlay-text{color:var(--ink-soft);max-width:44em}
+.overlay-actions{margin-top:1.4rem}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);background:var(--navy);color:#e9e6df;margin-top:2rem}
+.footer-grid{
+  max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;
+  gap:clamp(1.5rem,4vw,3.5rem);padding:clamp(2.5rem,6vw,4rem) clamp(1rem,4vw,2.5rem) 1.5rem;
+}
+.footer-brand{font-weight:700;letter-spacing:.3em;margin:0 0 .8rem}
+.footer-head{font-size:1rem;margin:0 0 .8rem;letter-spacing:.06em}
+.site-footer p{font-size:.9rem;color:#c9c5bb;margin:0 0 .8rem}
+.footer-line{
+  max-width:var(--max);margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem) 2rem;
+  font-size:.8rem;color:#8f96ad;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-media{order:-1} /* Telefon: Steinbild & Maß zuerst */
+  /* İlk ekranda (ör. 390×844) ölçü satırı görünür kalsın diye görseli sınırla */
+  .hero-media img{max-height:42vh;width:100%;object-fit:cover}
+  .card-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .edition-list,.two-col,.footer-grid{grid-template-columns:1fr}
+  .detail-layout{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .nav-toggle{display:flex}
+  .site-nav{
+    display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+    align-items:flex-start;gap:0;background:var(--bone);border-bottom:1px solid var(--line);
+    padding:.5rem clamp(1rem,4vw,2.5rem) 1rem;
+  }
+  .site-nav.is-open{display:flex}
+  .site-nav a{padding:.6rem 0;width:100%}
+  .site-nav .nav-cta{margin-top:.4rem;width:auto}
+  .lang-switch{margin-left:0}
+  .site-header{flex-wrap:wrap}
+  .overlay-media{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .steps{grid-template-columns:1fr}
+}
+
+/* ---------- Print: nur der Brief ---------- */
+.showing-detail{overflow:hidden}
+@media print{
+  body{background:#fff;font-size:12px}
+  .site-header,.site-nav,.lang-switch,.nav-toggle,.hero,#kollektion,#entwurf,
+  #ablauf,#edition,#lieferung,#ort,.brief-form,.overlay,.skip-link,.brief-hint{display:none!important}
+  .section{padding:0}
+  .brief-summary{display:block!important;border:1px solid #000;max-width:none}
+  #brief .section-head,.site-footer{display:none!important}
+  .brief-summary .brief-hint{display:block!important}
+  .brief-summary dd{white-space:pre-wrap;overflow-wrap:anywhere}
+  .brief-summary::before{content:"Konumos  /  Su Grup";font-size:11pt;font-weight:bold}
+  .site-footer{background:#fff;color:#000;border-top:1px solid #000}
+  .site-footer p{color:#000}
+}
+
+/* Reduzierte Bewegung respektieren */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}

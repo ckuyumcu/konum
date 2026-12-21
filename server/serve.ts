@@ -87,6 +87,30 @@ async function statikServis(req: IncomingMessage, res: ServerResponse) {
 
   // Other domains on this service continue to use their existing application.
   const hostname = (req.headers.host || "").split(":")[0].toLowerCase();
+  if (hostname === "konumos.com" && (yol === "/tas" || yol.startsWith("/tas/"))) {
+    if (req.method !== "GET" && req.method !== "HEAD") {
+      res.writeHead(405, { Allow: "GET, HEAD" });
+      return res.end();
+    }
+    if (yol === "/tas") {
+      const query = new URL(req.url || "/", "http://x").search;
+      res.writeHead(308, { Location: "/tas/" + query });
+      return res.end();
+    }
+    const asset = yol.slice("/tas/".length) || "index.html";
+    if (asset === "index.html" || asset === "style.css" || asset === "site.js" ||
+        /^img\/[A-Za-z0-9_-]+\.(?:svg|webp|png|jpe?g)$/.test(asset)) {
+      try {
+        const body = await readFile(path.join(KOK, "vitrin-tas", asset));
+        res.writeHead(200, { "Content-Type": MIME[path.extname(asset)], "Cache-Control": "no-cache" });
+        return res.end(req.method === "HEAD" ? undefined : body);
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+      }
+    }
+    res.statusCode = 404;
+    return res.end("Not found");
+  }
   if (hostname === "konumos.com" || hostname === "www.konumos.com") {
     if (await servePdfTrialAction(req, res, yol, DIST)) return;
     const publicPage = konumosAliases.get(yol) ?? yol;
