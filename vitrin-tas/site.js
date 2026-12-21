@@ -339,7 +339,9 @@
     }
     doc.documentElement.setAttribute('lang', lang);
     $$('.lang-switch button').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === lang ? 'true' : 'false');
+      var code = b.getAttribute('data-lang');
+      if (b.textContent !== code.toUpperCase()) b.textContent = code.toUpperCase();
+      b.setAttribute('aria-pressed', code === lang ? 'true' : 'false');
     });
     currentLang = lang;
     store('konumos-lang', lang);
