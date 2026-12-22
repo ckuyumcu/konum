@@ -139,6 +139,11 @@ select:focus-visible,textarea:focus-visible{outline:2px solid var(--navy);outlin
 .card p{color:var(--ink-soft);font-size:.95rem;flex:1}
 .card-link{font-size:.9rem;text-decoration:none;border-bottom:1px solid var(--navy);align-self:flex-start;margin-top:.4rem}
 .card-link:hover{color:#0e1830}
+.object-card h3{margin-bottom:.15rem}
+.object-card .object-type,.object-card .object-size{flex:0;margin-top:.2rem;margin-bottom:.2rem}
+.object-card .object-type{color:var(--ink);font-weight:600}
+.object-card .object-size{font-variant-numeric:tabular-nums}
+.object-contact{margin-top:2rem}
 
 /* Entwurf */
 .detail-layout{
@@ -275,7 +280,7 @@ select:focus-visible,textarea:focus-visible{outline:2px solid var(--navy);outlin
 .showing-detail{overflow:hidden}
 @media print{
   body{background:#fff;font-size:12px}
-  .site-header,.site-nav,.lang-switch,.nav-toggle,.hero,#kollektion,#entwurf,
+  .site-header,.site-nav,.lang-switch,.nav-toggle,.hero,#objekte,#kollektion,#entwurf,
   #ablauf,#edition,#lieferung,#ort,.brief-form,.overlay,.skip-link,.brief-hint{display:none!important}
   .section{padding:0}
   .brief-summary{display:block!important;border:1px solid #000;max-width:none}
